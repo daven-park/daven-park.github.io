@@ -24,6 +24,8 @@ type Highlight = {
 
 type Project = {
   name: string
+  // static/portfolio/{image}-cover.jpg, {image}-architecture.svg
+  image: string
   summary: string
   period: string
   role: string
@@ -36,6 +38,7 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     name: 'IGotTicket',
+    image: 'igotticket',
     summary: '콘서트 예매 대기열과 티케팅 연습 게임',
     period: '2026.05 ~',
     role: '1인 프로젝트 · 백엔드, 인프라, 테스트',
@@ -98,6 +101,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: 'Hops',
+    image: 'hops',
     summary: '사내 IT 문의와 티켓 접수 에이전트',
     period: '2026.10 ~ 2026.11',
     role: '4인 팀 · PM, 프론트엔드, Inquiry Agent',
@@ -144,6 +148,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: 'TrackSync',
+    image: 'tracksync',
     summary: '노래 방송 다시보기의 곡별 타임스탬프 생성',
     period: '2026.08 ~ 2026.12',
     role: '개인 프로젝트 · 영상/오디오 처리, 모델 평가',
@@ -189,6 +194,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: 'Pick-px',
+    image: 'pickpx',
     summary: '함께 그리는 실시간 픽셀 캔버스',
     period: '2025.06 ~ 2025.07',
     role: '5인 팀 (크래프톤 정글) · 팀장, 인프라 및 DevOps',
@@ -309,6 +315,36 @@ const Tag = styled.span`
   border-radius: 9999px;
 `
 
+const Cover = styled.img`
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+`
+
+// 아키텍처 SVG는 배경이 투명하고 글자가 어두워서 다크 모드에서도 흰 바탕에 둔다
+const Architecture = styled.figure`
+  margin: 0 0 24px;
+
+  figcaption {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 8px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+  }
+`
+
 const Metrics = styled.ul`
   margin: 0 0 24px;
   padding: 16px 20px;
@@ -380,6 +416,11 @@ const PortfolioPage: FC<PortfolioPageProps> = ({
         </PageSubtitle>
         {PROJECTS.map(project => (
           <ProjectSection key={project.name}>
+            <Cover
+              src={`/portfolio/${project.image}-cover.jpg`}
+              alt={`${project.name} 프로젝트 커버`}
+              loading="lazy"
+            />
             <ProjectName>{project.name}</ProjectName>
             <ProjectSummary>{project.summary}</ProjectSummary>
             <Meta>
@@ -391,6 +432,14 @@ const PortfolioPage: FC<PortfolioPageProps> = ({
                 <Tag key={tech}>{tech}</Tag>
               ))}
             </TagRow>
+            <Architecture>
+              <figcaption>서비스 아키텍처</figcaption>
+              <img
+                src={`/portfolio/${project.image}-architecture.svg`}
+                alt={`${project.name} 프로젝트 아키텍처`}
+                loading="lazy"
+              />
+            </Architecture>
             {project.metrics.length > 0 && (
               <Metrics>
                 {project.metrics.map(metric => (
